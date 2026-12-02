@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: nexora-tech-store
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    autoDeploy: true
