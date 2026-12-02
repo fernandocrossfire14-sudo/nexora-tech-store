@@ -85,20 +85,10 @@ function cartTotalValue() {
     return sum + (product ? product.price * item.qty : 0);
   }, 0);
 }
-function openCheckout() {
-  if (!cart.length) { alert("Adicione pelo menos um produto ao carrinho."); return; }
-  document.getElementById("checkoutTotal").textContent = money(cartTotalValue());
-  document.getElementById("checkoutModal").classList.add("show");
-  document.getElementById("checkoutBackdrop").classList.add("show");
-  closeCart();
-}
-function closeCheckout() {
-  document.getElementById("checkoutModal").classList.remove("show");
-  document.getElementById("checkoutBackdrop").classList.remove("show");
-}
+
 function submitCheckout(event) {
   event.preventDefault();
-  if (!cart.length) { alert("Seu carrinho está vazio."); closeCheckout(); return; }
+  if (!cart.length) { alert("Seu carrinho está vazio."); return; }
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
@@ -117,7 +107,6 @@ function submitCheckout(event) {
     : payment;
   const message = `Olá! Quero finalizar meu pedido na NEXORA TECH STORE.\n\n*DADOS DO CLIENTE*\nNome: ${name}\nTelefone: ${phone}\nEndereço/bairro: ${address}\n\n*PRODUTOS*\n${lines.join("\n")}\n\n*Total: ${money(total)}*\nForma de pagamento: ${paymentLine}\n\nPedido demonstrativo, sem cobrança online.`;
   window.open(`https://wa.me/${SUPPORT_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-  closeCheckout();
 }
 
 document.getElementById("searchInput").addEventListener("input", renderProducts);
@@ -131,9 +120,6 @@ document.getElementById("filters").addEventListener("click", event => {
 document.getElementById("openCart").addEventListener("click", openCart);
 document.getElementById("closeCart").addEventListener("click", closeCart);
 document.getElementById("backdrop").addEventListener("click", closeCart);
-document.getElementById("checkout").addEventListener("click", openCheckout);
-document.getElementById("closeCheckout").addEventListener("click", closeCheckout);
-document.getElementById("checkoutBackdrop").addEventListener("click", closeCheckout);
 document.getElementById("paymentMethod").addEventListener("change", event => {
   const isCredit = event.target.value === "Cartão de crédito";
   document.getElementById("installmentsField").hidden = !isCredit;
