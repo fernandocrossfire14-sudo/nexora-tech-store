@@ -140,9 +140,6 @@ document.getElementById("filters").addEventListener("click", event => {
 document.getElementById("openCart").addEventListener("click", openCart);
 document.getElementById("closeCart").addEventListener("click", closeCart);
 document.getElementById("backdrop").addEventListener("click", closeCart);
-document.getElementById("checkout").addEventListener("click", () => {
-  document.getElementById("checkoutForm").scrollIntoView({behavior:"smooth", block:"start"});
-});
 document.getElementById("paymentMethod").addEventListener("change", event => {
   const isCredit = event.target.value === "Cartão de crédito";
   document.getElementById("installmentsField").hidden = !isCredit;
