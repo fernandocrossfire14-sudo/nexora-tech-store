@@ -59,34 +59,20 @@
     <div class="drawer-head"><div><div class="eyebrow">SUA SELEÇÃO</div><h3>Meu carrinho</h3></div><button id="closeCart" class="close-btn" aria-label="Fechar carrinho">×</button></div>
     <div class="cart-items" id="cartItems"><p class="empty-cart">Seu carrinho está vazio.</p></div>
     <div class="cart-footer"><div class="total-line"><span>Total</span><b id="cartTotal">R$ 0,00</b></div><button id="checkout" class="btn primary full">Continuar para pagamento →</button><small>Escolha a forma de pagamento e revise seus dados na próxima etapa.</small></div>
-  </aside>
-  <div class="checkout-backdrop" id="checkoutBackdrop"></div>
-  <section class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-    <div class="checkout-head"><div><div class="eyebrow">ÚLTIMA ETAPA</div><h2 id="checkoutTitle">Finalizar pedido</h2></div><button type="button" class="close-btn" id="closeCheckout" aria-label="Fechar">×</button></div>
-    <form id="checkoutForm">
+    <form id="checkoutForm" class="cart-checkout">
+      <div class="checkout-inline-title"><div class="eyebrow">FINALIZE SUA COMPRA</div><h3>Dados e pagamento</h3></div>
       <div class="checkout-fields">
         <label>Nome completo<input id="customerName" name="name" required placeholder="Seu nome"></label>
         <label>Telefone / WhatsApp<input id="customerPhone" name="phone" type="tel" required placeholder="(21) 99999-9999"></label>
         <label class="wide">Endereço e bairro<input id="customerAddress" name="address" required placeholder="Rua, número e bairro"></label>
-        <label class="wide">Forma de pagamento
-          <select id="paymentMethod" name="payment" required>
-            <option value="">Selecione uma opção</option>
-            <option value="Pix">Pix</option>
-            <option value="Cartão de crédito">Cartão de crédito</option>
-            <option value="Cartão de débito">Cartão de débito</option>
-          </select>
-        </label>
-        <label class="wide installments-field" id="installmentsField" hidden>Parcelamento
-          <select id="installments" name="installments">
-            <option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option>
-          </select>
-        </label>
+        <label class="wide">Forma de pagamento<select id="paymentMethod" name="payment" required><option value="">Selecione uma opção</option><option value="Pix">Pix</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Cartão de débito">Cartão de débito</option></select></label>
+        <label class="wide installments-field" id="installmentsField" hidden>Parcelamento<select id="installments" name="installments"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option></select></label>
       </div>
-      <div class="checkout-summary"><span>Total do pedido</span><b id="checkoutTotal">R$ 0,00</b></div>
-      <p class="demo-note">Demonstração acadêmica: nenhuma cobrança será realizada e não solicitamos dados bancários ou número de cartão.</p>
+      <p class="demo-note">Loja demonstrativa: nenhuma cobrança será realizada e não solicitamos dados bancários ou número do cartão.</p>
       <button class="btn primary full" type="submit">Enviar pedido pelo WhatsApp ↗</button>
     </form>
-  </section>
+    <div class="cart-footer"><div class="total-line"><span>Total</span><b id="cartTotal">R$ 0,00</b></div><small>Confira os itens e preencha seus dados acima para concluir o pedido.</small></div>
+  </aside>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>
