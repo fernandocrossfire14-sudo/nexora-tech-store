@@ -1,4 +1,3 @@
-const SUPPORT_NUMBER = "5521992414041";
 let products = [];
 let activeCategory = "Todos";
 let cart = JSON.parse(localStorage.getItem("nexora_cart") || "[]");
@@ -89,24 +88,45 @@ function cartTotalValue() {
 function submitCheckout(event) {
   event.preventDefault();
   if (!cart.length) { alert("Seu carrinho está vazio."); return; }
+
+  const form = document.getElementById("checkoutForm");
+  if (!form.reportValidity()) return;
+
   const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
   const payment = document.getElementById("paymentMethod").value;
   const installments = document.getElementById("installments").value;
-  if (!name || !phone || !address || !payment) return;
-  let total = 0;
-  const lines = cart.map(item => {
-    const p = products.find(x => x.id === item.id);
-    if (!p) return "";
-    total += p.price * item.qty;
-    return `• ${p.name} — ${item.qty}x — ${money(p.price * item.qty)}`;
-  }).filter(Boolean);
-  const paymentLine = payment === "Cartão de crédito"
-    ? `${payment} — ${installments}x de ${money(total / Number(installments))}`
+  const total = cartTotalValue();
+  const orderNumber = "NX-" + Date.now().toString().slice(-8);
+  const paymentText = payment === "Cartão de crédito"
+    ? payment + " em " + installments + "x"
     : payment;
-  const message = `Olá! Quero finalizar meu pedido na NEXORA TECH STORE.\n\n*DADOS DO CLIENTE*\nNome: ${name}\nTelefone: ${phone}\nEndereço/bairro: ${address}\n\n*PRODUTOS*\n${lines.join("\n")}\n\n*Total: ${money(total)}*\nForma de pagamento: ${paymentLine}\n\nPedido demonstrativo, sem cobrança online.`;
-  window.open(`https://wa.me/${SUPPORT_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+
+  // Finalização apenas demonstrativa: não envia dados para serviços externos.
+  document.getElementById("orderSuccess").innerHTML =
+    '<div class="success-icon">✓</div>' +
+    '<div class="eyebrow">COMPRA CONCLUÍDA</div>' +
+    '<h3>Pedido confirmado, ' + escapeHtml(name) + '!</h3>' +
+    '<p>Seu pedido fictício <b>' + orderNumber + '</b> foi registrado nesta demonstração.</p>' +
+    '<div class="success-details"><span>Total</span><b>' + money(total) + '</b><span>Pagamento escolhido</span><b>' + escapeHtml(paymentText) + '</b></div>' +
+    '<small>Nenhuma cobrança foi realizada. Obrigado por conhecer a NEXORA TECH STORE!</small>' +
+    '<button type="button" class="btn primary full" id="newShopping">Continuar navegando</button>';
+  document.getElementById("orderSuccess").hidden = false;
+  form.hidden = true;
+  cart = [];
+  saveCart();
+  document.getElementById("newShopping").addEventListener("click", () => {
+    document.getElementById("orderSuccess").hidden = true;
+    form.reset();
+    form.hidden = false;
+    document.getElementById("installmentsField").hidden = true;
+    closeCart();
+  });
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[character]);
 }
 
 document.getElementById("searchInput").addEventListener("input", renderProducts);
@@ -120,6 +140,9 @@ document.getElementById("filters").addEventListener("click", event => {
 document.getElementById("openCart").addEventListener("click", openCart);
 document.getElementById("closeCart").addEventListener("click", closeCart);
 document.getElementById("backdrop").addEventListener("click", closeCart);
+document.getElementById("checkout").addEventListener("click", () => {
+  document.getElementById("checkoutForm").scrollIntoView({behavior:"smooth", block:"start"});
+});
 document.getElementById("paymentMethod").addEventListener("change", event => {
   const isCredit = event.target.value === "Cartão de crédito";
   document.getElementById("installmentsField").hidden = !isCredit;
