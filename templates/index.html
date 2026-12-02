@@ -58,7 +58,6 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Carrinho de compras">
     <div class="drawer-head"><div><div class="eyebrow">SUA SELEÇÃO</div><h3>Meu carrinho</h3></div><button id="closeCart" class="close-btn" aria-label="Fechar carrinho">×</button></div>
     <div class="cart-items" id="cartItems"><p class="empty-cart">Seu carrinho está vazio.</p></div>
-    <div class="cart-footer"><div class="total-line"><span>Total</span><b id="cartTotal">R$ 0,00</b></div><button id="checkout" class="btn primary full">Continuar para pagamento →</button><small>Escolha a forma de pagamento e revise seus dados na próxima etapa.</small></div>
     <form id="checkoutForm" class="cart-checkout">
       <div class="checkout-inline-title"><div class="eyebrow">FINALIZE SUA COMPRA</div><h3>Dados e pagamento</h3></div>
       <div class="checkout-fields">
@@ -69,9 +68,10 @@
         <label class="wide installments-field" id="installmentsField" hidden>Parcelamento<select id="installments" name="installments"><option value="1">1x (à vista)</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option><option value="9">9x</option><option value="10">10x</option><option value="11">11x</option><option value="12">12x</option></select></label>
       </div>
       <p class="demo-note">Loja demonstrativa: nenhuma cobrança será realizada e não solicitamos dados bancários ou número do cartão.</p>
-      <button class="btn primary full" type="submit">Enviar pedido pelo WhatsApp ↗</button>
+      <button class="btn primary full" type="submit">Finalizar compra</button>
     </form>
-    <div class="cart-footer"><div class="total-line"><span>Total</span><b id="cartTotal">R$ 0,00</b></div><small>Confira os itens e preencha seus dados acima para concluir o pedido.</small></div>
+    <div id="orderSuccess" class="order-success" hidden aria-live="polite"></div>
+    <div class="cart-footer"><div class="total-line"><span>Total da compra</span><b id="cartTotal">R$ 0,00</b></div><small>Ambiente demonstrativo: pedido fictício, sem cobrança real.</small></div>
   </aside>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
