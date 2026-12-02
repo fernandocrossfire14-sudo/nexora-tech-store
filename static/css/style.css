@@ -8,3 +8,15 @@
 
 /* Checkout integrado ao próprio carrinho */
 .cart-drawer{overflow-y:auto;gap:0}.cart-items{flex:0 0 auto;max-height:25vh;min-height:70px}.cart-checkout{border-top:1px solid var(--line);padding:18px 0 14px}.checkout-inline-title h3{font-size:17px;margin:7px 0 15px}.cart-checkout .checkout-fields{grid-template-columns:1fr;gap:11px}.cart-checkout .checkout-fields .wide{grid-column:auto}.cart-checkout .checkout-fields label{font-size:10px}.cart-checkout .checkout-fields input,.cart-checkout .checkout-fields select{padding:10px;font-size:11px}.cart-checkout .demo-note{margin:12px 0;font-size:9px}.cart-checkout .btn{font-size:10px;padding:13px 10px}.cart-footer{position:sticky;bottom:-25px;background:#0b1320;padding:14px 0 5px;margin-top:auto}.cart-footer .total-line{margin-bottom:8px}.cart-footer>small{font-size:9px}
+
+
+/* Confirmação da compra fictícia */
+.order-success{padding:22px 0;text-align:center}
+.order-success[hidden]{display:none}
+.order-success .success-icon{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#123d32;color:#67e1ad;font-size:27px;font-weight:800}
+.order-success h3{font-size:20px;margin:10px 0}
+.order-success p,.order-success>small{display:block;color:var(--muted);font-size:11px;line-height:1.7}
+.success-details{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;padding:15px;margin:18px 0;background:#101f30;border:1px solid var(--line);border-radius:6px;font-size:11px}
+.success-details span{color:var(--muted)}
+.success-details b{color:var(--cyan);text-align:right}
+.order-success .btn{margin-top:18px}
